@@ -1,0 +1,18 @@
+[
+{"id":"t01","habitat":"forest","theme":"restoration","title":"Plant native trees","text":"Join a planting day with local seedlings and avoid non-native species."},
+{"id":"t02","habitat":"forest","theme":"invasive","title":"Report new invaders","text":"Photograph unfamiliar plants or insects that are spreading and send them to your local environment office."},
+{"id":"t03","habitat":"forest","theme":"consumption","title":"Buy certified wood","text":"Choose timber and paper with FSC certification to avoid illegal logging."},
+{"id":"t04","habitat":"forest","theme":"citizen","title":"Record wildlife on trails","text":"Log birds, fungi and plants on iNaturalist or eBird so researchers can use your data."},
+{"id":"t05","habitat":"freshwater","theme":"restoration","title":"Restore stream banks","text":"Plant native vegetation along rivers and ponds to filter runoff and shade the water."},
+{"id":"t06","habitat":"freshwater","theme":"invasive","title":"Clean, drain, dry","text":"Clean boats and fishing gear between waterways so invasive plants and snails do not travel with you."},
+{"id":"t07","habitat":"freshwater","theme":"consumption","title":"Use fewer chemicals","text":"Fertiliser and pesticide runoff feeds algae blooms. Use less and keep both away from drains."},
+{"id":"t08","habitat":"freshwater","theme":"citizen","title":"Monitor water life","text":"Join a stream monitoring group and count insects that show how clean the water is."},
+{"id":"t09","habitat":"coastal","theme":"restoration","title":"Replant mangroves or dune grass","text":"Support local restoration that protects shorelines and nursery habitat for fish."},
+{"id":"t10","habitat":"coastal","theme":"invasive","title":"Never release aquarium pets","text":"Releasing fish, plants or shellfish can start invasions that damage reefs and estuaries."},
+{"id":"t11","habitat":"coastal","theme":"consumption","title":"Choose sustainable seafood","text":"Buy fish from certified or well-managed fisheries and skip species that are overfished."},
+{"id":"t12","habitat":"coastal","theme":"citizen","title":"Join a beach survey","text":"Count shorebirds, turtle nests or marine litter and submit your records."},
+{"id":"t13","habitat":"urban","theme":"restoration","title":"Make a pollinator patch","text":"Turn a balcony, yard or verge into native flowers that bloom across the seasons."},
+{"id":"t14","habitat":"urban","theme":"invasive","title":"Remove known invaders","text":"Pull invasive garden plants and bag them for disposal rather than composting them."},
+{"id":"t15","habitat":"urban","theme":"consumption","title":"Reduce, reuse, repair","text":"Buying less lowers the demand that drives habitat loss elsewhere."},
+{"id":"t16","habitat":"urban","theme":"citizen","title":"Run a backyard count","text":"Count the birds and insects you see for 15 minutes each week and log them in the tracker."}
+]

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biodiversity Guardian</title>
+<meta name="description" content="Learn what biodiversity is, log the wildlife you see, track species richness and a Shannon diversity index, and find practical ways to protect nature.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="28" height="28">Biodiversity Guardian</a>
+    <nav aria-label="Main">
+      <a href="#learn">Learn</a>
+      <a href="#protect">Protect</a>
+      <a href="#tracker">Tracker</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap" id="top">
+    <div class="hero">
+      <div>
+        <h1>Know the life around you. Help it last.</h1>
+        <p>Biodiversity is the variety of life on Earth, from genes to whole ecosystems. Learn how it works, log what you see, and take practical steps to protect it.</p>
+        <div class="actions">
+          <a class="btn btn-light" href="#tracker">Log a sighting</a>
+          <a class="btn btn-ghost" href="#learn">Learn the basics</a>
+        </div>
+      </div>
+      <aside class="hero-stat" aria-label="Key figure">
+        <p class="mono hero-num">~1,000,000</p>
+        <p>animal and plant species are threatened with extinction, according to the 2019 IPBES global assessment.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap section" id="learn">
+    <h2>What is biodiversity?</h2>
+    <p class="intro">It shows up at three levels. Choose one to see what it means and where you can spot it.</p>
+    <div class="tablist" id="learn-tabs" role="tablist" aria-label="Levels of biodiversity"></div>
+    <div class="card panel" id="learn-panel" role="tabpanel" tabindex="0"></div>
+  </section>
+
+  <section class="wrap section" id="protect">
+    <h2>How to protect it</h2>
+    <p class="intro">Pick the habitat closest to you, then tick off actions as you do them. Your progress is saved in this browser.</p>
+    <div class="chips" id="chips" role="group" aria-label="Filter by habitat"></div>
+    <div class="progress">
+      <p class="mono" id="progress-text" aria-live="polite"></p>
+      <div class="bar" aria-hidden="true"><div id="progress-fill"></div></div>
+    </div>
+    <ul class="tips" id="tips"></ul>
+  </section>
+
+  <section class="wrap section" id="tracker">
+    <h2>Your biodiversity tracker</h2>
+    <p class="intro">Every sighting you log updates the numbers below. Sample data is included so you can explore first.</p>
+    <p class="notice" id="load-error" hidden>Could not load the data files. If you opened index.html straight from your computer, serve the folder with <span class="mono">python3 -m http.server</span> or use GitHub Pages.</p>
+
+    <div class="stats">
+      <article class="card stat"><h3>Species richness</h3><p class="mono value" id="m-richness">0</p><p class="note" id="m-richness-note"></p></article>
+      <article class="card stat"><h3>Shannon index (H')</h3><p class="mono value" id="m-shannon">0.00</p><p class="note" id="m-shannon-note"></p></article>
+      <article class="card stat threat"><h3>Threatened species</h3><p class="mono value" id="m-risk">0</p><p class="note">Vulnerable, Endangered or Critically Endangered</p></article>
+      <article class="card stat threat"><h3>Invasive species</h3><p class="mono value" id="m-invasive">0</p><p class="note">Non-native species spreading harm</p></article>
+    </div>
+
+    <div class="tracker-grid">
+      <form class="card" id="sighting-form" autocomplete="off">
+        <h3>Log a sighting</h3>
+        <div class="fields">
+          <label class="full">Species name
+            <input name="species" required maxlength="80" placeholder="e.g. Common frog">
+          </label>
+          <label>Category
+            <select name="category" required>
+              <option>Mammal</option><option>Bird</option><option>Reptile</option><option>Amphibian</option>
+              <option>Fish</option><option>Insect</option><option>Plant</option><option>Fungus</option><option>Other</option>
+            </select>
+          </label>
+          <label>Habitat
+            <select name="habitat" required>
+              <option value="forest">Forest</option><option value="freshwater">Freshwater</option>
+              <option value="coastal">Coastal</option><option value="urban">Urban</option>
+            </select>
+          </label>
+          <label>Origin
+            <select name="origin" required><option value="native">Native</option><option value="invasive">Invasive</option></select>
+          </label>
+          <label>Threat status
+            <select name="status" required>
+              <option value="LC">Least Concern</option><option value="NT">Near Threatened</option>
+              <option value="VU">Vulnerable</option><option value="EN">Endangered</option>
+              <option value="CR">Critically Endangered</option><option value="NE">Not evaluated</option>
+            </select>
+          </label>
+          <label>Individuals seen
+            <input name="count" type="number" min="1" max="9999" value="1" required>
+          </label>
+          <label class="full">Notes
+            <textarea name="notes" rows="3" maxlength="300" placeholder="Where, when, behaviour, anything unusual"></textarea>
+          </label>
+        </div>
+        <button class="btn btn-dark" type="submit">Save sighting</button>
+        <p class="note" id="form-msg" role="status"></p>
+      </form>
+
+      <div class="card">
+        <h3>Individuals by habitat</h3>
+        <div class="habitat-bars" id="habitat-bars"></div>
+        <div class="list-head">
+          <h3>Logged sightings</h3>
+          <div class="tools">
+            <button type="button" class="link-btn" id="export">Export JSON</button>
+            <button type="button" class="link-btn" id="reset">Reset to sample</button>
+            <button type="button" class="link-btn" id="clear">Clear all</button>
+          </div>
+        </div>
+        <ul class="obs" id="obs" tabindex="0" aria-label="Logged sightings"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p><strong>Biodiversity Guardian</strong> is an educational, open-source project released under the MIT License.</p>
+    <p class="note">Sample data is illustrative. Check the <a href="https://www.iucnredlist.org" target="_blank" rel="noopener">IUCN Red List</a> for official species assessments. &copy; <span id="year"></span></p>
+  </div>
+</footer>
+
+<noscript><p class="notice wrap">This app needs JavaScript to run.</p></noscript>
+<script src="src/app.js" defer></script>
+</body>
+</html>
